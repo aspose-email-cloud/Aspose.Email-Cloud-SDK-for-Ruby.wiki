@@ -6,7 +6,7 @@ First is operating files as property sets. For example, to create iCalendar file
 fileName = SecureRandom.uuid().to_s() + '.ics'
 startDate = startDate.nil? ? DateTime.now + 1 : startDate
 endDate = startDate + 1
-@api.create_calendar(CreateCalendarRequestData.new(fileName, HierarchicalObjectRequest.new(
+api.create_calendar(CreateCalendarRequestData.new(fileName, HierarchicalObjectRequest.new(
     HierarchicalObject.new('CALENDAR', nil, [
         PrimitiveObject.new('LOCATION', nil, 'location'),
         PrimitiveObject.new('STARTDATE', nil, startDate.strftime('%Y-%m-%d %H:%M:%SZ')),
@@ -52,14 +52,14 @@ This model could be saved as an .ics file:
 ```ruby
 folder_location = StorageFolderLocation.new(@storage, @folder)
 calendar_file = SecureRandom.uuid.to_s + '.ics'
-@api.save_calendar_model(
+api.save_calendar_model(
     SaveCalendarModelRequestData.new(
         calendar_file,
         StorageModelRqOfCalendarDto.new(calendar, folder_location)))
 ```
 Or converted to an [**AlternateView**](https://github.com/aspose-email-cloud/aspose-email-cloud-ruby/blob/master/docs/AlternateView.md):
 ```ruby
-alternate = @api.convert_calendar_model_to_alternate(
+alternate = api.convert_calendar_model_to_alternate(
     ConvertCalendarModelToAlternateRequestData.new(
         CalendarDtoAlternateRq.new(calendar, 'Create')))
 ```
@@ -86,7 +86,7 @@ email.body = 'Some body'
 The email variable now represents an email message with iCalendar in it. This email can be saved to an .eml file:
 ```ruby
 email_file = "#{SecureRandom.uuid.to_s}.eml"
-@api.save_email_model(
+api.save_email_model(
     SaveEmailModelRequestData.new(
         'Eml', email_file,
         StorageModelRqOfEmailDto.new(
@@ -97,21 +97,21 @@ Also, the email can be sent to `attendee@aspose.com` using built-in email client
 # First, if there is no email client account configuration on storage:
 # Create an IMAP account
 imap_file = "#{SecureRandom.uuid.to_s}.account"
-@api.save_mail_account(
+api.save_mail_account(
     SaveMailAccountRequestData.new(
         SaveEmailAccountRequest.new(
             "imap.aspose.com", 993, "organizer@aspose.com", "Auto", "IMAP", "IMAP account",
             StorageFileLocation.new(@storage, @folder, imap_file), "OrganizerPassword")))
 # Create a SMTP account
 smtp_file = "#{SecureRandom.uuid.to_s}.account"
-@api.save_mail_account(
+api.save_mail_account(
     SaveMailAccountRequestData.new(
         SaveEmailAccountRequest.new(
             "smtp.aspose.com", 465, "organizer@aspose.com", "Auto", "SMTP", "SMTP account",
             StorageFileLocation.new(@storage, @folder, smtp_file), "OrganizerPassword")))
 
 # Then, send the email
-@api.send_email_model(
+api.send_email_model(
     SendEmailModelRequestData.new(
         SendEmailModelRq.new(imap_file, smtp_file, folder_location,email)))
 ```
@@ -146,7 +146,7 @@ To save [**ContactDto**](https://github.com/aspose-email-cloud/aspose-email-clou
 
 ```ruby
 contact_file = "#{SecureRandom.uuid.to_s}.vcf"
-@api.save_contact_model(
+api.save_contact_model(
     SaveContactModelRequestData.new(
         'VCard', contact_file,
         StorageModelRqOfContactDto.new(
@@ -160,7 +160,7 @@ image = File.open('image/on/disk', 'rb') do |f|
     bin = f.read
     Base64.encode64(bin)
 end
-result = @api.ai_bcr_parse_model(AiBcrParseModelRequestData.new(
+result = api.ai_bcr_parse_model(AiBcrParseModelRequestData.new(
     AiBcrBase64Rq.new(nil, [AiBcrBase64Image.new(true, image)])))
 first_vcard = result.value[0]
 puts first_vcard.display_name
