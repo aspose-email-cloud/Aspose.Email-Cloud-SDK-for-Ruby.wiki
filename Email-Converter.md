@@ -13,7 +13,7 @@ email_file = api.get_email_as_file(
         'First Storage',    #The Storage name
         'folder/on/storage' #File location on the Storage
     ))
-image = File.open(email_file, 'rb') do |f|
+converted = File.open(email_file, 'rb') do |f|
     bin = f.read
     # ...
 end
@@ -23,7 +23,7 @@ To convert an email message file from disk to desired format, use [convert_email
 ```ruby
 email_file = api.convert_email(
     ConvertEmailRequestData.new('Msg', File.new('file/on/disk')))
-image = File.open(email_file, 'rb') do |f|
+converted = File.open(email_file, 'rb') do |f|
     bin = f.read
     # ...
 end
