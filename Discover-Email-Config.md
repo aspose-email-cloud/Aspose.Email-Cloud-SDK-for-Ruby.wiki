@@ -54,4 +54,4 @@ configs = @api.discover_email_config_oauth(
             'example@gmail.com', true, nil, 'client id',
             'client secret', 'refresh token')))
 ```
-You can provide `login` if it is not same as `address`. You can also provide `request_url` (an URL to obtain access token). For some servers `request_url` is discovered automatically.
+You can provide `login` if it is not same as `address`. You can also provide `request_url` (an URL to obtain an access token). For some servers `request_url` is discovered automatically.
